@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Imobiliária R.M - Orçamento de Aluguel</title>
+  <style>
+
+    :root {
+      --cor-principal: #232323c0;
+      --cor-secundaria: #887b7bdb;
+      --cor-destaque: #ffd60a;
+      --cor-fundo: #f5f7fa;
+      --cor-texto: #171616fa;
+      --borda: #d4dde3;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--cor-fundo);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: var(--cor-texto);
+    }
+
+    .wrapper {
+      background: #fff;
+      padding: 45px 40px;
+      border-radius: 16px;
+      width: 400px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+      transition: 0.3s ease;
+    }
+
+    .wrapper:hover {
+      transform: translateY(-3px);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 26px;
+      color: var(--cor-principal);
+      letter-spacing: 0.5px;
+    }
+
+    header span {
+      display: block;
+      color: var(--cor-secundaria);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 14px;
+      margin-top: 18px;
+    }
+
+    select,
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      margin-top: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--borda);
+      background-color: #f9fbfd;
+      font-size: 15px;
+      transition: all 0.3s ease;
+    }
+
+    select:focus,
+    input:focus {
+      outline: none;
+      border-color: var(--cor-secundaria);
+      box-shadow: 0 0 8px rgba(0, 100, 148, 0.2);
+      background-color: #fff;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 28px;
+      padding: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, var(--cor-secundaria), var(--cor-principal));
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0, 53, 84, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.02);
+      background: linear-gradient(135deg, var(--cor-principal), var(--cor-secundaria));
+    }
+
+    button:active {
+      transform: scale(0.98);
+      box-shadow: 0 2px 6px rgba(0, 53, 84, 0.2);
+    }
+
+    .resultado {
+      margin-top: 25px;
+      background: #fefae0;
+      border-left: 5px solid var(--cor-destaque);
+      padding: 15px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    .resultado h3 {
+      margin: 0 0 8px;
+      color: var(--cor-principal);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 25px;
+      font-size: 12px;
+      color: #777;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(5px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrapper">
+    <header>
+      <h1>Imobiliária R.M</h1>
+      <span>Gerador de Orçamento de Aluguel</span>
+    </header>
+
+    <label for="tipo">Tipo de Imóvel:</label>
+    <select id="tipo">
+      <option value="">Selecione</option>
+      <option value="apartamento">Apartamento</option>
+      <option value="casa">Casa</option>
+      <option value="estudio">Estúdio</option>
+    </select>
+
+    <label for="quartos">Número de Quartos:</label>
+    <input type="number" id="quartos" min="1" value="1">
+
+    <button onclick="gerarOrcamento()">Gerar Orçamento</button>
+
+    <div id="resultado" class="resultado" style="display: none;"></div>
+
+    <footer>© 2026 Imobiliária R.M — Transformando sonhos em Endereços</footer>
+  </div>
+
+  <script>
+    
+    function gerarOrcamento() {
+      const tipo = document.getElementById('tipo').value;
+      const quartos = parseInt(document.getElementById('quartos').value);
+      let valorTotal = 0;
+      let textoTipo = '';
+
+      if (!tipo) {
+        alert("Por favor, selecione um tipo de imóvel!");
+        return;
+      }
+
+      if (tipo === 'apartamento') {
+        textoTipo = 'Apartamento';
+        valorTotal = 700 + (quartos - 1) * 200;
+      } else if (tipo === 'casa') {
+        textoTipo = 'Casa';
+        valorTotal = 900 + (quartos - 1) * 250;
+      } else if (tipo === 'estudio') {
+        textoTipo = 'Estúdio';
+        valorTotal = 1200;
+      }
+
+      const resultado = document.getElementById('resultado');
+      resultado.style.display = 'block';
+      resultado.innerHTML = `
+        <h3>Orçamento Gerado</h3>
+        <p><strong>Tipo de Imóvel:</strong> ${textoTipo}</p>
+        <p><strong>Número de Quartos:</strong> ${quartos}</p>
+        <p><strong>Valor Mensal:</strong> R$ ${valorTotal.toFixed(2)}</p>
+      `;
+    }
+  </script>
+</body>
+</html>
