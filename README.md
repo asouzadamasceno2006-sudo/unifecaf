@@ -1,0 +1,1 @@
+O Sistema de Orçamento de Aluguel - Imobiliária RM é uma aplicação que auxilia imobiliárias e clientes na estimativa rápida e precisa do valor de locação, permitindo selecionar o tipo de imóvel, definir o número de quartos e gerar um orçamento detalhado de forma instantânea.
